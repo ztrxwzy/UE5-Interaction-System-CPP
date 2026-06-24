@@ -1,0 +1,9 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "UI/InteractionWidget.h"
+
+void UInteractionWidget::SetInteractionText(const FText& Text)
+{
+	InteractionText->SetText(Text);
+}
