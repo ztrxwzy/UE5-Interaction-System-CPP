@@ -14,8 +14,6 @@ class INTERACTIONSYSTEM_API AAInteractableButton : public AActor, public IIntera
 	GENERATED_BODY()
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USceneComponent* Root;
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category = "Components", meta = (AllowPrivateAccess = "true"))
-	UStaticMeshComponent* Button;
 public:	
 	// Sets default values for this actor's properties
 	AAInteractableButton();

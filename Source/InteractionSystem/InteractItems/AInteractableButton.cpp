@@ -10,9 +10,6 @@ AAInteractableButton::AAInteractableButton()
 	PrimaryActorTick.bCanEverTick = true;
 	Root = CreateDefaultSubobject<USceneComponent>("Root");
 	RootComponent = Root;
-	Button = CreateDefaultSubobject<UStaticMeshComponent>("Button");
-	Button->SetupAttachment(Root);
-	Button->SetRelativeLocation(FVector::ZeroVector);
 }
 
 void AAInteractableButton::Interact_Implementation(AActor* Interactor)
