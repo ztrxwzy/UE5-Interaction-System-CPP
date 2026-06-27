@@ -25,7 +25,6 @@ AAInteractableDoor::AAInteractableDoor()
 	
 }
 
-
 // Called when the game starts or when spawned
 void AAInteractableDoor::BeginPlay()
 {
@@ -46,6 +45,32 @@ void AAInteractableDoor::Tick(float DeltaTime)
 void AAInteractableDoor::Interact_Implementation(AActor* Interactor)
 {
 	IInteractableInterface::Interact_Implementation(Interactor);
+	if (bIsLocked)
+	{
+		return;
+	}
+	ToggleDoor();
+}
+
+FText AAInteractableDoor::GetInteractionText_Implementation() const
+{
+	if (bIsLocked)
+	{
+		return InteractionText;
+	}
+	return bIsOpen ? FText::FromString("Close Door") : FText::FromString("Open Door");
+}
+
+void AAInteractableDoor::DoorTimelineUpdate(float Value)
+{
+	float NewYaw = FMath::Lerp(0,90,Value);
+	FRotator NewRotation = FRotator(0,NewYaw,0);
+	Door->SetRelativeRotation(NewRotation);
+}
+
+
+void AAInteractableDoor::ToggleDoor()
+{
 	if (!bIsOpen)
 	{
 		DoorTimeline.Play();
@@ -58,15 +83,9 @@ void AAInteractableDoor::Interact_Implementation(AActor* Interactor)
 	}
 }
 
-FText AAInteractableDoor::GetInteractionText_Implementation() const
+void AAInteractableDoor::UnlockDoor()
 {
-	return bIsOpen ? FText::FromString("Close Door") : FText::FromString("Open Door");
+	bIsLocked = false;
 }
 
-void AAInteractableDoor::DoorTimelineUpdate(float Value)
-{
-	float NewYaw = FMath::Lerp(0,90,Value);
-	FRotator NewRotation = FRotator(0,NewYaw,0);
-	Door->SetRelativeRotation(NewRotation);
-}
 

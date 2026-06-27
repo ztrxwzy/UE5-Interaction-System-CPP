@@ -26,21 +26,26 @@ class INTERACTIONSYSTEM_API AAInteractableDoor : public AActor, public IInteract
 public:	
 	// Sets default values for this actor's properties
 	AAInteractableDoor();
-	
 	virtual void Interact_Implementation(AActor* Interactor) override;
 	virtual FText GetInteractionText_Implementation() const override;;
 	FTimeline DoorTimeline;
-	
+	UFUNCTION(BlueprintCallable, Category = "Door|Interaction")
+	void ToggleDoor();
+	UFUNCTION(BlueprintCallable, Category = "Door|Interaction")
+	void UnlockDoor();
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	UPROPERTY(EditAnywhere, Category = "Door|Animation")
 	UCurveFloat* DoorCurve;
+	UPROPERTY(EditAnywhere, Category = "Door|Interaction")
+	bool bIsLocked;
+	UPROPERTY(EditAnywhere, Category = "Door|Interaction")
+	FText InteractionText;
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	UFUNCTION()
 	void DoorTimelineUpdate(float Value);
 	bool bIsOpen;
-
 };
