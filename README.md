@@ -1,3 +1,5 @@
+<img width="720" height="486" alt="DoorInteraction" src="https://github.com/user-attachments/assets/4cc2cf3f-2cc7-4a10-b38a-d5f97af86466" />
+
 # UE5 Interaction System C++
 
 A reusable first-person interaction system for Unreal Engine 5, built in C++.
@@ -19,6 +21,9 @@ Currently, the project supports:
 - Light switches connected to one or multiple lights.
 - Proximity-based object highlighting using overlay materials.
 - Blueprint test actors and debug maps for gameplay iteration.
+
+<img width="720" height="486" alt="TraceDebug" src="https://github.com/user-attachments/assets/bad77179-0387-406b-9297-1c2a3b5384e3" />
+
 
 ## Possible use cases
 
@@ -73,11 +78,14 @@ Doors can be opened and closed through interaction.
 
 The door system uses timeline-driven movement, allowing the door animation to feel smoother than an instant state change. Doors also expose reusable behavior such as opening, closing, toggling, and unlocking.
 
+<img width="720" height="486" alt="DoorInteraction" src="https://github.com/user-attachments/assets/5ccecaa5-4638-49e4-b710-4155010f0d99" />
+
 ### Locked doors
 
 Doors can be configured as locked.
 
 When locked, the player cannot open them manually. This allows the same door actor to be used for normal doors, blocked doors, key doors, and progression gates.
+
 
 ### Light switches
 
@@ -85,11 +93,17 @@ Light switches can control linked lights placed in the level.
 
 A switch can be connected to one or multiple lights, making it useful for rooms, hallways, puzzle areas, horror scenes, or simple environmental feedback.
 
+<img width="720" height="486" alt="LightSwitchInteraction" src="https://github.com/user-attachments/assets/8cb202e5-1794-4b0e-b62f-028716ef034f" />
+
+
 ### Buttons
 
 Buttons can trigger assigned doors.
 
 This creates a simple interaction chain where the player interacts with a button and the button controls another object in the level.
+
+<img width="720" height="486" alt="ButtonInteraction" src="https://github.com/user-attachments/assets/bc92570b-732a-47e5-9be4-3c8d85d2b2e9" />
+
 
 ### Pickups / keys
 
